@@ -606,8 +606,9 @@ footer .to-top svg{width:23px;height:23px}
 header.cover{
  --seam:33.33333%;container-type:inline-size;
  position:relative;isolation:isolate;display:block;width:100%;height:auto;min-height:0;
- aspect-ratio:16/9;max-height:none;max-width:177.777778svh;margin-inline:auto;
- box-shadow:0 0 0 100vmax #07101a;clip-path:inset(0 -100vmax);overflow:hidden;background:#07101a;
+ /* Fit the wall to the page width. Only the individual cameras crop on wide displays. */
+ aspect-ratio:16/9;max-height:100vh;max-height:100svh;
+ overflow:hidden;background:#07101a;
 }
 .cover .wall{
  position:absolute;display:grid;inset:0;z-index:0;gap:0;
@@ -617,6 +618,9 @@ header.cover{
  position:static;display:block;grid-area:auto;width:100%;height:100%;object-fit:cover;
  min-width:0;min-height:0;aspect-ratio:auto;
 }
+/* Keep the off-centre flight paths visible as the three rows get shallower. */
+.cover .wall video:nth-child(2),.cover .wall video:nth-child(12){object-position:50% 28%}
+.cover .wall video:nth-child(9),.cover .wall video:nth-child(10){object-position:50% 65%}
 .cover .wall:after{
  content:'';display:block;pointer-events:none;position:absolute;inset:0;z-index:1;
  background:radial-gradient(ellipse 56% 22% at 50% var(--seam),rgba(4,14,24,.64),rgba(5,16,25,.44) 47%,transparent 100%),
@@ -630,15 +634,15 @@ header.cover{
  margin:0;padding:0 2cqw;background:none;border:0;pointer-events:none;
  text-shadow:0 1px 5px #021222c9,0 2px 17px #0212228c;
 }
-.cover .identity{width:min(18.2cqw,420px);margin:0 auto .84cqw;pointer-events:auto;filter:drop-shadow(0 1px 7px #0013278c)}
-.cover h1{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-size:min(2.28cqw,54px);letter-spacing:-.012em;color:#fffffffa;text-wrap:balance}
+.cover .identity{width:min(18.2cqw,max(102px,32.36svh),420px);margin:0 auto min(.84cqw,1.5svh);pointer-events:auto;filter:drop-shadow(0 1px 7px #0013278c)}
+.cover h1{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-size:min(2.28cqw,max(13px,4.05svh),54px);letter-spacing:-.012em;color:#fffffffa;text-wrap:balance}
 .cover h1 span{display:block}
 .cover h1 .phrase{display:inline;white-space:nowrap}
-.cover .publication{gap:clamp(10px,1cqw,24px);margin-top:1.1cqw;pointer-events:auto}
+.cover .publication{gap:clamp(10px,1cqw,24px);margin-top:min(1.1cqw,1.96svh);pointer-events:auto}
 .cover .publication a,.cover .publication a+a{
  color:white;background:#09192742;border:1px solid #ffffff78;box-shadow:0 1px 6px #0a0f1726;
- min-width:clamp(82px,8.05cqw,164px);padding:.49cqw 1.23cqw;gap:.52em;
- font:500 clamp(14px,1.2cqw,23px)/1.2 Arial,sans-serif;text-shadow:0 1px 3px #000a;
+ min-width:clamp(82px,min(8.05cqw,14.31svh),164px);padding:min(.49cqw,.87svh) min(1.23cqw,2.19svh);gap:.52em;
+ font:500 clamp(14px,min(1.2cqw,2.13svh),23px)/1.2 Arial,sans-serif;text-shadow:0 1px 3px #000a;
 }
 .cover .publication a[aria-disabled]{opacity:1}
 .cover .publication a[href]:hover{background:#08142188;border-color:#fff}
