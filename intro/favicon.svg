@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>ViPER</title>
+  <defs><linearGradient id="signal" x1=".4" y1="0" x2=".53" y2="1"><stop stop-color="#8dffeb"/><stop offset=".58" stop-color="#49f4dc"/><stop offset="1" stop-color="#14ccd0"/></linearGradient></defs>
+  <rect width="128" height="128" rx="26" fill="#0c2031"/>
+  <g transform="matrix(.91 0 -.16835 .96 11.5 12)">
+    <path fill="url(#signal)" d="M0 4H26L53 78C75 40 91 51 119 21C105 55 85 46 67 91Q63 104 49 104Q37 104 33 91Z"/>
+    <path fill="url(#signal)" d="M60 53L82 4H110L105 13Q96 29 60 53Z"/>
+  </g>
+</svg>
