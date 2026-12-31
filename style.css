@@ -508,13 +508,6 @@ nav,nav a{transition:background-color .26s,color .26s}
 #method .abstract{text-align:center;text-wrap:pretty}
 #method .framework figcaption{min-height:1.65em}
 #hardware{
- --grid:#486b8411;
- background-color:#edf4f8;
- background-image:radial-gradient(ellipse 53% 85% at center,#f7fbfd 2%,#f3f8fbd9 55%,transparent 97%),
- linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(0deg,var(--grid) 1px,transparent 1px),
- linear-gradient(125deg,#e5eef6,#eef5f7 56%,#e1f0ee);
- background-size:auto,36px 36px,36px 36px,auto;
- background-position:center;
  border-block:1px solid #d8e5ec;
  padding-block:clamp(44px,4.25vw,72px)
 }
@@ -984,23 +977,33 @@ body:has(.flight.is-full) .back-home{bottom:calc(65px + env(safe-area-inset-bott
  body:has(nav a[href="#flights"][aria-current]):not(:has(.flight.is-full)) .back-home{right:max(3px,env(safe-area-inset-right));width:32px;height:32px}
 }
 
-
-/* Continuous drawing surface from Methodology through Experimental Results.
-   One grid origin keeps adjacent sections aligned at any screen width. */
-main{
-  --ruling:rgba(63,110,137,.075);
-  --pitch:36px;
-  background:
-    linear-gradient(90deg,transparent,rgba(247,251,253,.35) 12%,rgba(248,252,253,.92) 35%,rgba(248,252,253,.92) 65%,rgba(247,252,251,.35) 88%,transparent),
-    linear-gradient(90deg,var(--ruling) 1px,transparent 1px) center top / var(--pitch) var(--pitch),
-    linear-gradient(0deg,var(--ruling) 1px,transparent 1px) center top / var(--pitch) var(--pitch),
-    linear-gradient(110deg,#dcebf6,#e9f2f7 41%,#eaf5f5 68%,#d6eeeb);
+/* A single, continuous wash behind the light sections.
+   The opaque flight viewer retains its two surveyed point clouds. */
+main::before, main::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
 }
-#method{
+main::before{
+  z-index:-2;
   background:
-    radial-gradient(ellipse 44% 66% at 0 0,#97bede3d,transparent),
-    radial-gradient(ellipse 45% 66% at 100% 0,#67bfb537,transparent);
+    radial-gradient(ellipse 49% 82% at 0 5%,#bfd9f5,transparent 98%),
+    radial-gradient(ellipse 44% 78% at 100% 96%,#bce8df,transparent 98%),
+    linear-gradient(105deg,#e3eff9,#f7fbfd 42%,#f6fbfc 60%,#e2f3f2);
 }
+main::after{
+  z-index:-1;
+  background:
+    radial-gradient(ellipse 47% 78% at 0 90%,#bcd9f8,transparent 98%),
+    radial-gradient(ellipse 50% 84% at 100% 7%,#b6eadf,transparent 98%),
+    linear-gradient(70deg,#e9f1f9,#f7fbfd 42%,#f4fafc 60%,#e7f5f3);
+  opacity:.45;
+}
+@media (prefers-reduced-motion:no-preference){
+  main::after,footer::before{animation:viper-tide 15s ease-in-out -4s infinite alternate}
+}
+@keyframes viper-tide{from{opacity:0}to{opacity:1}}
 #method .diagram{
   --edge:clamp(5px,1vw,14px);
   background:#fff;
@@ -1009,23 +1012,19 @@ main{
 #method .abstract{margin-bottom:calc(32px + clamp(5px,1vw,14px))}
 #method .framework .switch{margin-top:calc(16px + clamp(5px,1vw,14px))}
 #hardware{
-  background:radial-gradient(ellipse 48% 85% at center,#f7fbfd,#f3f8fb99 58%,transparent);
+  background:radial-gradient(ellipse 48% 85% at center,#f7fbfdb0,transparent);
   border-color:#bad1d97a;
-}
-#results{
-  background:
-    radial-gradient(ellipse 42% 680px at 0 12%,#95bedc2e,transparent),
-    radial-gradient(ellipse 42% 680px at 100% 12%,#73c3b82e,transparent),
-    radial-gradient(ellipse 53% 38% at 50% 35%,#f9fcfd,transparent);
 }
 .sim-maps button{mix-blend-mode:darken}
 #flight-montage img{box-shadow:0 3px 12px rgba(17,49,63,.09)}
 #results .result-detail{
-  background:linear-gradient(to bottom,#d6e9ec26,transparent 38%,#c4e5e82e);
+  background:linear-gradient(to bottom,#d6e9ec20,transparent 48%,#c4e5e81e);
   border-color:#bad1d97a;
 }
-#bibtex{background:#f5f9fb}
+#bibtex{background:transparent}
 #bibtex pre{background:#fff}
-@media(max-width:760px){
-  main{--pitch:28px;--ruling:rgba(63,110,137,.055)}
+footer{isolation:isolate;background:linear-gradient(100deg,#102b44,#0b2529)}
+footer::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(105deg,#0c1b2b,#11413f);opacity:.45;
 }
