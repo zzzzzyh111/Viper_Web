@@ -696,11 +696,82 @@ header.cover{
  .cover .title-block,.cover .wall:after{transition:none}
 }
 
+/* Real flights and the simulation results share the same page gutters. */
+#results .result-heading {
+  text-align:center;
+  font-size:clamp(28px,2.6vw,36px);
+  line-height:1.15;
+  letter-spacing:-.02em;
+  margin:0 auto 23px;
+  scroll-margin-top:24px;
+}
+#results #simulation-results {font-size:clamp(24px,2.05vw,30px);margin-bottom:18px}
+#indoor-flight {
+  width:calc(100% - var(--gutter) - var(--gutter));
+  margin:0 auto;
+  padding:clamp(36px,4vw,64px) 0;
+  scroll-margin-top:0;
+  border-bottom:1px solid #bed3dc;
+}
+#outdoor-flight {padding:clamp(36px,4vw,64px) 0 0}
+#indoor-flight .result-heading {margin-bottom:17px}
+#results #outdoor-heading {padding-inline:var(--gutter);font-size:min(6.3vw,clamp(28px,2.6vw,36px))}
+.indoor-options {display:flex;gap:clamp(14px,3vw,38px);justify-content:center;margin-bottom:23px}
+.indoor-options button {font-size:16px;padding:4px 0 5px;color:var(--grey);border-bottom:2px solid transparent}
+.indoor-options button:hover {color:var(--accent)}
+.indoor-options [aria-pressed=true] {border-color:var(--accent);color:var(--accent);text-shadow:0 0 .7px currentColor}
+.indoor-shots {display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.indoor-shots button,.indoor-path button {display:block;width:100%;cursor:zoom-in}
+.indoor-shots img {aspect-ratio:606/341;border-radius:2px;box-shadow:0 3px 12px #11313f17}
+.indoor-shots figcaption {font:400 17px/1.35 Arial,Helvetica,sans-serif;color:var(--ink);margin-top:5px}
+.indoor-details {display:grid;grid-template-columns:40% minmax(0,1fr);gap:5%;align-items:center;margin-top:29px;padding-top:23px;border-top:1px solid #54739242}
+.indoor-plot {display:grid;grid-template-columns:204fr 919fr;line-height:0;background:white}
+.indoor-path {mix-blend-mode:multiply}
+.indoor-table {border:0;table-layout:fixed;line-height:1.35;font-size:clamp(14px,1.3vw,17px)}
+.indoor-table th,.indoor-table td {width:auto;font-weight:400;text-align:left;padding:16px 0 13px}
+.indoor-table thead th {font-weight:600;padding:0 0 10px}
+.indoor-table tr {border-bottom:1px solid #38576a38}
+.indoor-table thead {border-bottom:1px solid #496475a3}
+.indoor-table thead th:first-child {width:20%}
+.indoor-table thead th:nth-child(2) {width:42%}
+.indoor-table td:nth-child(2) {padding-right:12%}
+.indoor-table img {height:10px}
+.indoor-axis {position:relative;font-size:12px;color:var(--grey);display:flex;justify-content:space-between;padding-top:3px;line-height:1.2}
+.indoor-axis span:nth-child(2) {position:absolute;left:42.857%;transform:translateX(-50%)}
+.indoor-score {display:grid;align-items:center;grid-template-columns:1fr 2.7em;gap:9px;text-align:right}
+.indoor-score span {height:12px;background:#1e3f5710}
+.indoor-score i {display:block;height:100%;background:var(--method)}
+dialog:has(.indoor-detail) {width:min(92vw,96svh,1020px);background:none}
+.indoor-detail img {min-width:0;cursor:zoom-out}
+.indoor-detail figcaption {margin:6px 0 0;color:white;font-size:15px}
+@media(max-width:910px){
+  .indoor-details {grid-template-columns:39% minmax(0,1fr);gap:4%}
+  .indoor-table td,.indoor-table tbody th {padding:10px 0}
+  .indoor-table td:nth-child(2) {padding-right:9%}
+  .indoor-axis {font-size:10px}
+  .indoor-options button {font-size:15px}
+}
+@media(max-width:735px){
+  .indoor-options {margin:14px 0 19px;gap:4%;align-items:stretch}
+  .indoor-options button {font-size:clamp(12px,3.5vw,15px);line-height:1.22;text-wrap:balance;max-width:31%}
+  .indoor-shots {gap:1.55%}
+  .indoor-shots figcaption {font-size:14px}
+  .indoor-details {display:block;margin:17px auto 0;padding-top:15px;max-width:525px}
+  .indoor-path {max-width:410px;margin:0 auto 20px}
+  .indoor-table thead th:first-child {width:19%}
+  .indoor-table thead th:nth-child(2) {width:44%}
+  .indoor-table thead th {font-size:clamp(11px,3.15vw,14px)}
+  .indoor-table td:nth-child(2) {padding-right:8%}
+  .indoor-score {gap:5px}
+  .indoor-table img {height:8px}
+  .indoor-score span {height:10px}
+}
+
 /* Eight multi-exposure panels from the short flights. */
 #flight-montage{
  width:calc(100% - var(--gutter) - var(--gutter));
  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- margin:0 auto clamp(34px,3.65vw,56px);gap:20px 9px;
+ margin:0 auto;gap:20px 9px;
  padding-bottom:clamp(30px,3.4vw,46px);border-bottom:1px solid #d2dfe4;
  scroll-margin-top:20px;
 }

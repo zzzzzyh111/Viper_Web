@@ -119,6 +119,57 @@ document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hover(e);
 document.addEventListener('pointerdown',hover);
 document.addEventListener('scroll',hide,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+// Indoor trajectories are single flights. The bars aggregate 20 trials per method and condition.
+{
+  const indoor=$('#indoor-flight');
+  const controls=$$('[data-condition]',indoor);
+  const photos=$$('.indoor-shots figure',indoor);
+  const rows=$$('tbody tr',indoor);
+  const plot=$('.indoor-path',indoor);
+  const rates={standard:[75,45,55],appearance:[70,0,0],lighting:[60,0,0]};
+
+  function selectCondition(button) {
+    pick(button);
+    const condition=button.dataset.condition;
+    const label=button.textContent;
+    const src='figures/indoor/'+condition;
+    photos.forEach((figure,i)=>{
+      const method=$('figcaption',figure).textContent;
+      const outcome=i===0||condition==='standard'?'Success':'Failure';
+      const photo=$('img',figure);
+      photo.src=src+'-'+method.toLowerCase()+'.png';
+      photo.alt=method+' · '+label+' · '+outcome;
+      const rate=rates[condition][i]+'%';
+      $('.indoor-score i',rows[i]).style.width=rate;
+      $('.indoor-score output',rows[i]).textContent=rate;
+    });
+    const path=$('.indoor-traces',plot);
+    path.src=src+'-paths.png';
+    path.alt='Planar trajectories · '+label;
+  }
+  controls.forEach(button=>button.onclick=()=>selectCondition(button));
+  rows.forEach(row=>{
+    const method=$('th',row).textContent;
+    // Use the same swatch as the method in the simulation plots.
+    const swatch=$('[data-filter="'+method+'"] i');
+    row.style.setProperty('--method',swatch.style.getPropertyValue('--method'));
+  });
+  selectCondition($('[aria-pressed="true"]',indoor));
+  viewport.addEventListener('click',event=>{
+    if(event.target.closest('.indoor-detail img'))dialog.close();
+  });
+  for (const figure of [...photos,plot]) {
+    $('button',figure).onclick=()=>{
+      const enlarged=document.createElement('figure');
+      const image=$('button',figure).firstElementChild.cloneNode(true);
+      const caption=document.createElement('figcaption');
+      caption.textContent=figure===plot?$('.indoor-traces',figure).alt:image.alt;
+      enlarged.append(image,caption);
+      show(enlarged,'indoor-detail');
+    };
+  }
+}
+
 // The wider Palm Grove composite uses the same exposures with more of the original frame.
 const pictures=$$('#flight-montage figure'), viewer=document.createElement('figure');
 let activePicture=0;
